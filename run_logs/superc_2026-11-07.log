@@ -1,0 +1,45 @@
+
+============================================================
+🛒 SUPER C — Meat & Poultry Scraper
+📅 2026-11-07
+============================================================
+
+  🥩 Category: BEEF (boeuf)
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/beef-veal
+  ⚠️ Navigation error: Page.wait_for_timeout: Target page, context or browser has been closed
+    ⚠️ Retrying (1/2)...
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/beef-veal
+  ⚠️ Navigation error: Page.goto: Target page, context or browser has been closed
+    ⚠️ Retrying (2/2)...
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/beef-veal
+  ⚠️ Navigation error: Page.goto: Target page, context or browser has been closed
+
+  🥩 Category: CHICKEN (poulet)
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/chicken-turkey
+  ⚠️ Navigation error: Page.goto: Target page, context or browser has been closed
+    ⚠️ Retrying (1/2)...
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/chicken-turkey
+  ⚠️ Navigation error: Page.goto: Target page, context or browser has been closed
+    ⚠️ Retrying (2/2)...
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/chicken-turkey
+  ⚠️ Navigation error: Page.goto: Target page, context or browser has been closed
+
+  🥩 Category: PORK (porc)
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/pork
+  ⚠️ Navigation error: Page.goto: Target page, context or browser has been closed
+    ⚠️ Retrying (1/2)...
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/pork
+  ⚠️ Navigation error: Page.goto: Target page, context or browser has been closed
+    ⚠️ Retrying (2/2)...
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/pork
+  ⚠️ Navigation error: Page.goto: Target page, context or browser has been closed
+
+============================================================
+📊 STATS
+  Categories:     3
+  Pages scraped:  0
+  Products:       0
+  Meat types:     {beef: 0, chicken: 0, pork: 0}
+============================================================
+❌ No products scraped
+EXIT=1

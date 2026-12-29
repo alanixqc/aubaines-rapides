@@ -1,0 +1,39 @@
+
+============================================================
+🛒 SUPER C — Meat & Poultry Scraper
+📅 2026-11-07
+============================================================
+
+  🥩 Category: BEEF (boeuf)
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/beef-veal
+    ⚠️ No products yet, retrying (1/2)...
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/beef-veal
+    ⚠️ No products yet, retrying (2/2)...
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/beef-veal
+    ✓ No more products (end of results)
+
+  🥩 Category: CHICKEN (poulet)
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/chicken-turkey
+    ⚠️ No products yet, retrying (1/2)...
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/chicken-turkey
+    ⚠️ No products yet, retrying (2/2)...
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/chicken-turkey
+    ✓ No more products (end of results)
+
+  🥩 Category: PORK (porc)
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/pork
+    ⚠️ No products yet, retrying (1/2)...
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/pork
+    ⚠️ No products yet, retrying (2/2)...
+  📄 Page 1: https://www.superc.ca/en/aisles/meat-poultry/pork
+    ✓ No more products (end of results)
+
+============================================================
+📊 STATS
+  Categories:     3
+  Pages scraped:  0
+  Products:       0
+  Meat types:     {beef: 0, chicken: 0, pork: 0}
+============================================================
+❌ No products scraped
+EXIT=1

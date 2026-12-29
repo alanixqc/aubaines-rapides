@@ -93,6 +93,11 @@ USER_AGENT = (
 
 REQUEST_DELAY = 1.0  # seconds between page loads
 
+# Store that must be selected for the online catalogue to return products.
+# The site falls back to the last-used store, which may serve 0 products.
+DEFAULT_STORE_NAME = "Super C - Blainville"
+DEFAULT_POSTAL_CODE = "J7C 0A1"
+
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Scraper
@@ -101,7 +106,8 @@ REQUEST_DELAY = 1.0  # seconds between page loads
 class SuperCScraper:
     """Scrapes meat/poultry products from superc.ca using Playwright."""
 
-    def __init__(self, headless: bool = True, delay: float = REQUEST_DELAY):
+    def __init__(self, headless: bool = True, delay: float = REQUEST_DELAY,
+                 store_name: str = "", postal_code: str = ""):
         if sync_playwright is None:
             raise ImportError(
                 "playwright is not installed. Run: pip install playwright && "
@@ -109,6 +115,8 @@ class SuperCScraper:
             )
         self.headless = headless
         self.delay = delay
+        self.store_name = store_name or DEFAULT_STORE_NAME
+        self.postal_code = postal_code or DEFAULT_POSTAL_CODE
         self.stats = {
             "pages_scraped": 0,
             "products_found": 0,
@@ -591,6 +599,69 @@ class SuperCScraper:
 
     # ── Main runner ───────────────────────────────────────────────────────
 
+    # ── Store selection ───────────────────────────────────────────────────
+
+    def _ensure_store(self):
+        """Select a store that actually has an online catalogue.
+
+        superc.ca defaults to whatever store was last picked (e.g. Ste-Anne-
+        des-Plaines, which serves NO online products). Every aisle then renders
+        "We found 0 results" and the scraper returns nothing. Force a store
+        that has a live catalogue before scraping.
+        """
+        if not self.store_name:
+            return
+        try:
+            self._page.goto(BASE_URL, wait_until="domcontentloaded", timeout=60000)
+            self._page.wait_for_timeout(3000)
+            self._handle_cookies()
+            self._page.wait_for_timeout(1000)
+
+            current = self._page.evaluate(
+                "(() => {const m=document.body.innerText.match(/Super C - [^\\n|]{2,40}/);"
+                "return m?m[0].trim():''})()"
+            )
+            if self.store_name.lower() in (current or "").lower():
+                print(f"  🏪 Store already set: {current}", file=sys.stderr)
+                return
+
+            print(f"  🏪 Setting store: {self.store_name} ({self.postal_code})",
+                  file=sys.stderr)
+
+            # Open the store selector modal
+            self._page.click("button:has-text('Change store')", timeout=15000)
+            self._page.wait_for_timeout(2500)
+
+            # Type (not fill) so the site's input listeners enable "Find"
+            loc = self._page.locator("#postalCode")
+            loc.click()
+            loc.type(self.postal_code, delay=120)
+            self._page.wait_for_timeout(1200)
+            self._page.click("#submit", timeout=10000)
+            self._page.wait_for_timeout(6000)
+
+            # Pick the target store from the results list
+            self._page.click(f"li:has-text('{self.store_name}')", timeout=15000)
+            self._page.wait_for_timeout(1500)
+
+            # Confirm (button may already be enabled; click via JS if needed)
+            try:
+                self._page.click("button.setMyStoreButton", timeout=5000)
+            except Exception:
+                self._page.evaluate(
+                    "(() => {const b=[...document.querySelectorAll('button')]"
+                    ".find(x=>/setMyStore/i.test(x.className)); if(b) b.click();})()"
+                )
+            self._page.wait_for_timeout(4000)
+
+            now = self._page.evaluate(
+                "(() => {const m=document.body.innerText.match(/Super C - [^\\n|]{2,40}/);"
+                "return m?m[0].trim():''})()"
+            )
+            print(f"  🏪 Store now: {now}", file=sys.stderr)
+        except Exception as e:
+            print(f"  ⚠️ Store selection failed: {str(e)[:150]}", file=sys.stderr)
+
     def scrape(self, categories: Optional[list[str]] = None) -> dict:
         """
         Scrape product data from Super C.
@@ -609,6 +680,8 @@ class SuperCScraper:
         print(f"🛒 SUPER C — Meat & Poultry Scraper", file=sys.stderr)
         print(f"📅 {date.today().isoformat()}", file=sys.stderr)
         print(f"{'='*60}", file=sys.stderr)
+
+        self._ensure_store()
 
         results: dict[str, list[dict]] = {}
 
@@ -806,6 +879,16 @@ Examples:
         default=REQUEST_DELAY,
         help=f"Delay between page loads in seconds (default: {REQUEST_DELAY})",
     )
+    parser.add_argument(
+        "--store-name",
+        default=DEFAULT_STORE_NAME,
+        help=f"Store to select before scraping (default: {DEFAULT_STORE_NAME})",
+    )
+    parser.add_argument(
+        "--postal",
+        default=DEFAULT_POSTAL_CODE,
+        help=f"Postal code used to find the store (default: {DEFAULT_POSTAL_CODE})",
+    )
 
     args = parser.parse_args()
 
@@ -823,7 +906,9 @@ Examples:
 
     # Run scraper
     try:
-        with SuperCScraper(headless=headless, delay=args.delay) as scraper:
+        with SuperCScraper(headless=headless, delay=args.delay,
+                           store_name=args.store_name,
+                           postal_code=args.postal) as scraper:
             products = scraper.scrape_flat(categories)
     except Exception as e:
         print(f"\n❌ Scraper failed: {e}", file=sys.stderr)

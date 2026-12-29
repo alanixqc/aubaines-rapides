@@ -20,13 +20,79 @@ STORES = {
                 "dairy_url": "https://www.loblaws.ca/fr/produits-laitiers-et-oeufs/c/28003"},
 }
 
+_PW = None
+_BROWSER = None
+
+_PW_CTX = None
+
+
+def _get_browser():
+    """Lazy singleton headless Firefox (reused across category fetches)."""
+    global _PW, _PW_CTX, _BROWSER
+    if _BROWSER is None:
+        from playwright.sync_api import sync_playwright
+        _PW_CTX = sync_playwright().start()
+        _PW = _PW_CTX
+        _BROWSER = _PW.firefox.launch(headless=True)
+    return _BROWSER
+
+
+def close_browser():
+    global _PW, _PW_CTX, _BROWSER
+    try:
+        if _BROWSER:
+            _BROWSER.close()
+    except Exception:
+        pass
+    try:
+        if _PW_CTX:
+            _PW_CTX.stop()
+    except Exception:
+        pass
+    _BROWSER = None
+    _PW = None
+    _PW_CTX = None
+
+
 def fetch_page(url):
-    req = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        "Accept-Language": "fr-CA,fr;q=0.9",
-    })
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode('utf-8')
+    """Fetch a category page.
+
+    Akamai (bot manager) rejects the plain-urllib TLS/UA fingerprint on
+    maxi.ca / provigo.ca / loblaws.ca with "403 Access Denied", so fall back
+    to rendering the page with headless Firefox, which passes.
+    """
+    try:
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Accept-Language": "fr-CA,fr;q=0.9",
+        })
+        with urllib.request.urlopen(req, timeout=30) as r:
+            html = r.read().decode('utf-8')
+        if '__NEXT_DATA__' in html:
+            return html
+    except Exception:
+        pass
+
+    browser = _get_browser()
+    ctx = browser.new_context(
+        locale="fr-CA",
+        viewport={"width": 1440, "height": 900},
+    )
+    page = ctx.new_page()
+    try:
+        page.goto(url, wait_until="load", timeout=90000)
+        # Next.js hydrates the JSON payload after load; poll for it.
+        for _ in range(12):
+            page.wait_for_timeout(2500)
+            html = page.content()
+            if '__NEXT_DATA__' in html:
+                return html
+        return html
+    finally:
+        try:
+            ctx.close()
+        except Exception:
+            pass
 
 def extract_products(html):
     m = re.search(r'<script id="__NEXT_DATA__"[^>]*type="application/json"[^>]*>({.*?})</script>', html, re.DOTALL)
@@ -117,6 +183,8 @@ if __name__ == "__main__":
     args = ap.parse_args()
     
     products = scrape(args.store)
+    
+    close_browser()
     
     if args.db and products:
         save_products_to_db(products, STORES[args.store]['name'])

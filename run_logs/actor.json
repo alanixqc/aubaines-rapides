@@ -1,0 +1,188 @@
+{
+  "data": {
+    "id": "y8wXyrvuHSTiWWg6H",
+    "userId": "PLhLlpBX9uFl3eU3p",
+    "name": "pcexpress-product-scraper",
+    "username": "aitorsm",
+    "description": "Live product data for Loblaws, No Frills, Maxi, Provigo, Zehrs, Fortinos, Superstore and every PC Express grocery banner in Canada. Get prices, per-unit prices, member prices, live deals, availability, images and barcodes by store — for price monitoring and competitor research.",
+    "isPublic": true,
+    "createdAt": "2024-10-10T22:35:04.678Z",
+    "modifiedAt": "2026-10-26T17:33:57.817Z",
+    "taggedBuilds": {
+      "latest": {
+        "buildId": "lPxEfDzBIEb4YlKtl",
+        "finishedAt": "2026-10-26T17:33:09.152Z",
+        "buildNumberInt": 100001,
+        "buildNumber": "0.1.1"
+      },
+      "sec-base-20261026": {
+        "buildId": "lPxEfDzBIEb4YlKtl",
+        "finishedAt": "2026-10-26T17:33:09.152Z",
+        "buildNumberInt": 100001,
+        "buildNumber": "0.1.1"
+      }
+    },
+    "stats": {
+      "totalBuilds": 49,
+      "totalRuns": 1439,
+      "totalUsers": 60,
+      "totalUsers7Days": 0,
+      "totalUsers30Days": 3,
+      "totalUsers90Days": 4,
+      "lastRunStartedAt": "2026-11-06T18:36:27.962Z",
+      "publicActorRunStats30Days": {
+        "ABORTED": 0,
+        "FAILED": 0,
+        "SUCCEEDED": 33,
+        "TIMED-OUT": 0,
+        "TOTAL": 33
+      },
+      "actorReviewCount": 0,
+      "actorReviewRating": 0,
+      "bookmarkCount": 6
+    },
+    "versions": [
+      {
+        "versionNumber": "0.0",
+        "sourceType": "SOURCE_FILES",
+        "buildTag": "latest"
+      },
+      {
+        "versionNumber": "0.1",
+        "sourceType": "SOURCE_FILES",
+        "buildTag": "sec-base-20261026"
+      }
+    ],
+    "defaultRunOptions": {
+      "build": "latest",
+      "memoryMbytes": 4096,
+      "timeoutSecs": 3600
+    },
+    "exampleRunInput": {
+      "body": "{ \"helloWorld\": 123 }",
+      "contentType": "application/json; charset=utf-8"
+    },
+    "categories": [
+      "ECOMMERCE",
+      "AUTOMATION",
+      "LEAD_GENERATION"
+    ],
+    "isDeprecated": false,
+    "title": "Loblaws & PC Express Grocery Prices (Canada)",
+    "pictureUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/y8wXyrvuHSTiWWg6H/yZehDrgOVKc5V4iDc-unnamed.png",
+    "seoTitle": null,
+    "seoDescription": null,
+    "pricingInfos": [
+      {
+        "pricingModel": "FLAT_PRICE_PER_MONTH",
+        "reasonForChange": null,
+        "pricePerUnitUsd": 15,
+        "trialMinutes": 1440,
+        "createdAt": "2024-10-10T22:43:37.670Z",
+        "startedAt": "2024-10-10T22:43:37.670Z",
+        "apifyMarginPercentage": 0.2,
+        "notifiedAboutChangeAt": "2024-10-10T23:09:17.200Z"
+      },
+      {
+        "minimalMaxTotalChargeUsd": null,
+        "pricingModel": "PAY_PER_EVENT",
+        "isPriceChangeNotificationSuppressed": false,
+        "pricingPerEvent": {
+          "actorChargeEvents": {
+            "apify-actor-start": {
+              "eventTitle": "Actor Start",
+              "eventDescription": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+              "isOneTimeEvent": true,
+              "eventPriceUsd": 0.00005
+            },
+            "apify-default-dataset-item": {
+              "eventTitle": "result",
+              "eventDescription": "Single result in the default dataset.",
+              "eventTieredPricingUsd": {
+                "FREE": {
+                  "tieredEventPriceUsd": 0.014
+                },
+                "BRONZE": {
+                  "tieredEventPriceUsd": 0.012
+                },
+                "SILVER": {
+                  "tieredEventPriceUsd": 0.01
+                },
+                "GOLD": {
+                  "tieredEventPriceUsd": 0.008
+                },
+                "PLATINUM": {
+                  "tieredEventPriceUsd": 0.008
+                },
+                "DIAMOND": {
+                  "tieredEventPriceUsd": 0.008
+                }
+              },
+              "isPrimaryEvent": true
+            }
+          }
+        },
+        "startedAt": "2026-01-26T14:48:27.673Z",
+        "createdAt": "2026-01-12T14:48:28.261Z",
+        "apifyMarginPercentage": 0.2,
+        "notifiedAboutFutureChangeAt": "2026-01-12T14:48:48.423Z"
+      },
+      {
+        "minimalMaxTotalChargeUsd": null,
+        "pricingModel": "PAY_PER_EVENT",
+        "isPriceChangeNotificationSuppressed": false,
+        "reasonForChange": "Added per-unit prices, member prices & live deals to every result. Base price moves $0.014→$0.015 in 14 days. Same run, more data. —Aitor",
+        "pricingPerEvent": {
+          "actorChargeEvents": {
+            "apify-default-dataset-item": {
+              "eventTitle": "result",
+              "eventDescription": "Single result in the default dataset.",
+              "isOneTimeEvent": false,
+              "eventTieredPricingUsd": {
+                "FREE": {
+                  "tieredEventPriceUsd": 0.015
+                },
+                "BRONZE": {
+                  "tieredEventPriceUsd": 0.01333
+                },
+                "SILVER": {
+                  "tieredEventPriceUsd": 0.01167
+                },
+                "GOLD": {
+                  "tieredEventPriceUsd": 0.01
+                },
+                "PLATINUM": {
+                  "tieredEventPriceUsd": 0.01
+                },
+                "DIAMOND": {
+                  "tieredEventPriceUsd": 0.01
+                }
+              },
+              "isPrimaryEvent": true
+            },
+            "apify-actor-start": {
+              "eventTitle": "Actor Start",
+              "eventDescription": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+              "isOneTimeEvent": true,
+              "eventPriceUsd": 0.00005
+            }
+          }
+        },
+        "startedAt": "2026-07-24T11:13:16.006Z",
+        "createdAt": "2026-07-10T11:13:16.564Z",
+        "apifyMarginPercentage": 0.2,
+        "notifiedAboutFutureChangeAt": "2026-07-10T11:13:36.826Z",
+        "notifiedAboutChangeAt": "2026-07-24T11:35:36.591Z"
+      }
+    ],
+    "notice": "NONE",
+    "isCritical": false,
+    "isGeneric": false,
+    "hasNoDataset": false,
+    "isSourceCodeHidden": true,
+    "standbyUrl": null,
+    "actorPermissionLevel": "FULL_PERMISSIONS",
+    "readmeSummary": "## Loblaws & PC Express Grocery Prices (Canada)\n\nA web-scraping Actor that captures live product and price data from PC Express / Loblaw Companies online stores across Canada, returning structured product-level records for a specified store and query. Outputs include store-specific current price and previous/regular price when on sale, normalized per-unit pricing for cross-pack-size comparison, member-only pricing, active deals and promotion details with expiry information, stock/availability status, package size, product ratings and review counts, brand and description text, high-resolution product images, store product codes and barcodes, direct product page links, and capture timestamps. The Actor supports targeting by store and by category or keyword search and covers major PC Express banners nationwide, producing data suitable for automated price monitoring, price comparison, promotion tracking, and market analysis.\n\n## Use cases\n\n- Grocery price monitoring — track price changes across banners and regions over time.  \n- Per-unit price comparison — compare normalized unit prices across pack sizes and brands.  \n- Deal & promotion tracking — capture active savings, multi-buy offers, and member-only promotions with expiry dates.  \n- Competitor & market research — compare pricing across Loblaws banners and competitors within the same group.  \n- Availability / out-of-stock monitoring — monitor stock levels for specific products at store level.  \n- Price databases & dashboards — build price-comparison sites, BI dashboards, or machine-learning datasets with fresh grocery data.  \n- Regional price analysis — measure pricing differences for the same product across Canadian provinces and store locations.",
+    "deploymentKey": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDyM8hiCk3QihbedzJe+lnfCxKrnH5QZM+YUmVugCqG7wx4hqACuLyrUDgUPAMpQKmHTTh2OfpI4nZ20F2p0mg+y3PdETLq2Qv84iYSh36mGMxbLx6hU/mca56rFeWq+bdINt6tLhm7+DNo7LyRA+hPMo+iDnIXb+0dpSa9kAQJRRp1SRKRVfyeP9RF0Ix+nIxbI3ZKftpi8mjOKW1LAGuYXQ1crdie2aUQEzThfx6WEDBOA799aS5OBFODpsLGyhuAnOiBVncZSLv5smPUtd8Nw972K4f+nZRhRlMdzuswO/Najmg01D+ov1NeXdRGnkBduP5yrkK5D2PAziIavIo/ \n"
+  }
+}
